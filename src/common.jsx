@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { X } from "lucide-react";
+export const demoMode = import.meta.env.MODE === "demo";
 export const money = (n) => "₹" + Number(n).toLocaleString("en-IN");
 export const tableName = (n) => "Table " + String(n).padStart(2, "0");
 export const total = (lines) =>
@@ -33,6 +34,10 @@ export const time = (s) =>
     minute: "2-digit",
   }).format(new Date(s));
 export async function api(path, body, method = "POST") {
+  if (demoMode) {
+    const { demoRequest } = await import("./demo/counter.js");
+    return demoRequest(path, body, method);
+  }
   const response = await fetch(
     "/api" + path,
     body === undefined

@@ -23,7 +23,13 @@ Use Node.js 24 or later. From this directory run `npm ci`, `npm run build`, then
 
 The parser runs locally on every interim transcript. Only confirmed transcripts become editable draft lines. An interrupted or cancelled take leaves the existing draft intact. Menu IDs, quantities, availability, prices, visit identity and round number are checked on save.
 
-## Storage and verification
+## Client demo on Vercel
+
+Vercel runs `npm run build:demo` using `vercel.json`. This creates a static, browser-only preview with the same interface and a separate local storage adapter for table rounds, receipts, payment records, menu prices and reports. It starts with thirty days of clearly identified sample sales. Each browser has its own data. **Reset demo** restores the samples and original prices, and clears unsaved demo drafts. No real SQLite data or API keys are deployed. Browser speech recognition still requires a supported browser, microphone permission, and the browser's speech service. The demo does not use the optional cloud voice relay.
+
+`npm run build` and `npm start` continue to use the normal local Express and SQLite application. Use the local application for real counter data. The hosted preview is for client evaluation only.
+
+## Local storage and verification
 
 The counter binds to the loopback interface for use on one machine. Menu changes, rounds, receipts and payments persist in `data/counter.sqlite`. Unsaved drafts live in this browser, keyed by the active table visit. Use the same browser and address to resume them. Sales periods use the café’s Asia/Kolkata date.
 

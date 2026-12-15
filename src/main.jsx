@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Counter, { readDraft } from "./Counter.jsx";
 import { Menu, Reports } from "./Owner.jsx";
+import DemoNotice from "./DemoNotice.jsx";
 import {
   api,
   tableName,
@@ -21,6 +22,7 @@ import {
   time,
   Modal,
   groupOrderLines,
+  demoMode,
 } from "./common.jsx";
 import "./styles.css";
 
@@ -131,7 +133,14 @@ function App() {
       if (!locked) refresh().catch((e) => setError(e.message));
     }
     window.addEventListener("focus", focus);
-    return () => window.removeEventListener("focus", focus);
+    function storage(event) {
+      if (demoMode && event.key === "cafe-madras.demo.v1") focus();
+    }
+    window.addEventListener("storage", storage);
+    return () => {
+      window.removeEventListener("focus", focus);
+      window.removeEventListener("storage", storage);
+    };
   }, [locked, refresh]);
   function navigate(page) {
     if (locked) return;
@@ -209,6 +218,14 @@ function App() {
           )}
         </div>
         <div className="content">
+          {demoMode && (
+            <DemoNotice disabled={locked} onReset={async () => {
+              setBill(null);
+              select(null);
+              setScreen("Tables");
+              await refresh();
+            }} />
+          )}
           {error && (
             <p className="warning" role="alert">
               {error}{" "}
