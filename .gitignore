@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+output/
+*.mp4
+.DS_Store
+*.log
